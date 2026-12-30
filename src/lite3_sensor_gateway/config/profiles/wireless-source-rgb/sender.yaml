@@ -1,0 +1,24 @@
+# Color only. Match the 640x480 camera's 15 Hz capture rate.
+lite3_gateway_sender:
+  ros__parameters:
+    bind_ip: "192.168.50.2"
+    pc_ip: "192.168.50.1"
+    telemetry_port: 45001
+    image_port: 45003
+    enable_color: true
+    enable_depth: false
+    enable_aligned_depth: false
+    rgbd_pair_pipeline: false
+    rgbd_frame_rate_limit: true
+    color_max_hz: 15.0
+    color_jpeg_quality: 80
+    image_fec_enabled: true
+    image_max_mbps: 40.0
+    image_qos_depth: 1
+    camera_max_age_ms: 250
+    require_peer_clock_for_publish: false
+    motion_clock_domain: 1
+    camera_clock_domain: 2
+    imu_topic: /imu/data_corrected
+    color_topic: /camera/color/image_raw
+    color_info_topic: /camera/color/camera_info

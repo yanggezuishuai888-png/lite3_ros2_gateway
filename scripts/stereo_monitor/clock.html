@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lite3 · 同框计时板</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:white;color:black;font-family:sans-serif;display:grid;place-content:center;min-height:100vh}
+main{width:94vw}
+header,footer{font-size:min(3vw,6vh);display:flex;align-items:center;justify-content:space-between;font-weight:bold}
+output{font:900 min(29vw,55vh)/1.14 monospace;letter-spacing:-.02em;display:block;text-align:center;font-variant-numeric:tabular-nums}
+.track{height:10vh;border:solid .55vw black;margin:2vh 0}
+#bar{height:100%;width:10%;background:black}
+</style>
+<main>
+<header><span>LITE3 &nbsp; / &nbsp; 同框计时板</span><span>单位 &nbsp; ms</span></header>
+<output id="clock">00000</output>
+<div class="track"><div id="bar"></div></div>
+<footer><span>每 100 秒循环</span><span>实物读数 − 回传读数</span></footer>
+</main>
+<script>
+const clock = document.querySelector('#clock');
+const marker = document.querySelector('#bar');
+function tick(t) {
+  clock.textContent = String(Math.floor(t) % 100000).padStart(5, '0');
+  marker.style.transform = 'translateX(' + (t % 1000) * 0.9 + '%)';
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</html>

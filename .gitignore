@@ -1,0 +1,17 @@
+build/
+install/
+log/
+__pycache__/
+*.mcap
+*.db3
+*.csv
+*.png
+*.jpg
+*.log
+*.bag
+*.pyc
+.env
+transfer/
+transfer-build/
+stereo-reports/
+*.zip
